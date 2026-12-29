@@ -1,0 +1,12 @@
+VIVAR — ARCHIVOS CON EL LOGO QUE HAS SUBIDO
+
+SUBE ESTOS ARCHIVOS A LA CARPETA PRINCIPAL DEL REPOSITORIO:
+1. index.html  (SUSTITUYE el index.html anterior)
+2. PEDDO-LOGO-VIVAR.png
+3. manifest.webmanifest
+4. PEDDO-ICONO-VIVAR-192.png
+5. PEDDO-ICONO-VIVAR-512.png
+
+El archivo principal debe llamarse exactamente index.html para que GitHub Pages abra Vivar.
+No subas el ZIP sin descomprimirlo. No borres app.js ni styles.css ni otros archivos existentes.
+Después pulsa Commit changes y espera a que GitHub Pages publique la actualización.
