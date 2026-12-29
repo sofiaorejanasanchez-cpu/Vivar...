@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173b35">
+  <meta name="description" content="Explora los bienes culturales de España.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Patrimonio España</title>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">EXPLORA Y DESCUBRE</p>
+      <h1>Patrimonio España</h1>
+    </div>
+    <button id="locateBtn" class="secondary">Mi ubicación</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>El patrimonio, más cerca</h2>
+      <p>Encuentra lugares de interés cultural en cualquier punto de España.</p>
+    </section>
+
+    <section class="search-row" aria-label="Buscar patrimonio">
+      <input id="searchInput" type="search" placeholder="Buscar por nombre o municipio…" autocomplete="off">
+      <button id="searchBtn">Buscar</button>
+    </section>
+
+    <div id="map" role="application" aria-label="Mapa del patrimonio cultural"></div>
+    <p class="map-note">Mapa © OpenStreetMap · Datos de ejemplo pendientes de incorporar.</p>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ASISTENTE</p>
+          <h2>Pregunta sobre patrimonio</h2>
+        </div>
+        <span class="status">Prototipo</span>
+      </div>
+      <p class="muted">Este primer prototipo todavía no llama a un modelo de IA. De momento permite consultar el funcionamiento básico y no inventa información.</p>
+      <div class="chat-row">
+        <input id="questionInput" type="text" placeholder="Ej.: ¿Qué es un BIC?">
+        <button id="askBtn">Enviar</button>
+      </div>
+      <div id="answer" class="answer" aria-live="polite">Hola. Puedo explicarte qué significa Bien de Interés Cultural.</div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Lugares del catálogo</h2>
+        <span id="count" class="status">0 lugares</span>
+      </div>
+      <div id="results" class="results">
+        <p class="muted">Aún no hemos importado el catálogo oficial. El siguiente paso será incorporar los conjuntos de datos autonómicos.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Proyecto independiente · Datos oficiales pendientes de integración</footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
