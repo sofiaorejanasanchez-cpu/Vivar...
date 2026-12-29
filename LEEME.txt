@@ -1,0 +1,19 @@
+VIVAR — paquete web actualizado
+
+Sube el contenido de este ZIP a la raíz del repositorio GitHub Pages y confirma con Commit changes.
+
+Incluye:
+- index.html: mapa de España, búsqueda, filtros y geolocalización.
+- Selector de planes al pulsar Registrarse: Gratis (0 €/mes), Plus (3 €/mes), Premium (5 €/mes).
+- Logo y dos iconos de instalación.
+
+IMPORTANTE SOBRE LOS BIC:
+Este ZIP NO incluye un fichero local con todos los BIC de España. El mapa intenta descargar datos desde un agregador externo (MonumentosES). La carga puede fallar por disponibilidad, CORS o cambios en la estructura de datos. No se puede afirmar que el catálogo sea nacional completo ni que se actualice diariamente. Para garantizar cobertura hay que recopilar y validar los registros oficiales de todas las comunidades autónomas, con licencias y coordenadas.
+
+REGISTRO Y PLANES:
+Los planes se muestran como demostración. No se crean cuentas ni se procesan pagos. No introduzcas datos bancarios ni contraseñas.
+
+IA:
+El botón del asistente es visual; no está conectado a un proveedor de IA.
+
+La cartografía y los datos externos requieren conexión a Internet.

@@ -1,25 +1,22 @@
 {
-  "id": "./",
   "name": "Vivar",
   "short_name": "Vivar",
   "description": "Patrimonio de España",
-  "start_url": "./?v=vivar-20261229",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f5ef",
   "theme_color": "#073b24",
   "icons": [
     {
-      "src": "./VIVAR-ICON-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "./VIVAR-ICON-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
