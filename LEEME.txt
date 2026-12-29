@@ -1,32 +1,53 @@
-VIVAR — PAQUETE MULTIPLATAFORMA (ANDROID + APPLE)
+VIVAR — PAQUETE BASE PARA GITHUB PAGES (ESPAÑA · ANDROID · APPLE)
 
-ESTRUCTURA
-- index.html: página de presentación e instalación. El QR/enlace debe apuntar a la raíz del proyecto /Vivar/.
-- app/index.html: aplicación principal con el mapa.
-- manifest.webmanifest: nombre Vivar, iconos y pantalla de inicio de la app.
-- sw.js: service worker necesario para que Chrome pueda ofrecer la instalación PWA.
-- icon-192.webp e icon-512.webp: iconos de Vivar; vivar-logo.webp: logo de cabecera.
-
-INSTALACIÓN
-ANDROID (Chrome y navegadores compatibles):
-- La página intenta mostrar el diálogo de instalación mediante beforeinstallprompt cuando el navegador lo considera elegible.
-- Si no aparece, usar menú de Chrome > Instalar aplicación / Añadir a pantalla de inicio.
-
-IPHONE/IPAD:
-- Abrir el enlace en Safari.
-- Pulsar Compartir > Añadir a pantalla de inicio > Añadir.
-- Apple no permite que una web invoque el diálogo nativo de instalación como Android; por eso la página muestra instrucciones específicas para iOS.
-- El icono de inicio se especifica con apple-touch-icon y el nombre corto es Vivar.
-
-PUBLICACIÓN EN GITHUB PAGES
+PUBLICACIÓN
 1. Descomprime este ZIP.
 2. Sube TODO el contenido a la raíz del repositorio GitHub Pages, conservando la carpeta app.
 3. Confirma los cambios (Commit changes).
-4. El QR y enlace para compartir deben ser https://sofiaorejanasanchez-cpu.github.io/Vivar/
-5. Para actualizar una instalación anterior, elimina Vivar del móvil y vuelve a añadirla desde la página nueva.
+4. Enlace público y QR: https://sofiaorejanasanchez-cpu.github.io/Vivar/
 
-NOTAS
-- La app principal queda en /Vivar/app/, pero el enlace compartido es /Vivar/.
-- El service worker almacena archivos de la interfaz; los catálogos externos siguen necesitando conexión.
-- En iOS, la instalación como app web se hace manualmente desde Safari. No se publica en App Store.
-- Los planes siguen siendo un prototipo y no procesan pagos ni crean cuentas.
+INSTALACIÓN
+- Android: abrir la raíz en Chrome y usar el diálogo «Instalar Vivar» si el navegador lo ofrece. Si no, menú ⋮ > Instalar aplicación/Añadir a pantalla de inicio.
+- iPhone/iPad: abrir la raíz en Safari > Compartir > Añadir a pantalla de inicio. iOS no permite invocar el diálogo de instalación automática desde una web.
+- Nombre de app: Vivar. Iconos: icon-192.webp e icon-512.webp. Manifest y apple-touch-icon incluidos.
+- Para refrescar una instalación previa tras publicar, desinstalar y volver a instalar.
+
+PRIORIDAD 1 — CATÁLOGO BIC (IMPLEMENTADO COMO CARGA EN TIEMPO REAL)
+- Se consulta https://monumentoses.xyzbim.eu/explorer/bic_data.json.
+- Se filtra prc=bic y se exige coordenada válida dentro de España (Península, Baleares, Canarias, Ceuta y Melilla).
+- La app informa cuántos registros georreferenciados ha cargado. No se incluyen Francia, Marruecos ni el resto del mundo.
+- No se empaqueta el dataset; se descarga al abrir. Si el proveedor/CORS/red falla, la app informa del error.
+- MonumentosES publica 55.154 registros: 25.132 BIC y 30.022 inventariados; no todos son BIC. Se filtra solo BIC.
+- La fuente declara lagunas territoriales y cobertura no exhaustiva. No afirmar que contiene todos los bienes de España.
+
+PRIORIDAD 2 — MAPA Y FILTROS
+- Leaflet + OpenStreetMap, agrupación de marcadores, geolocalización, búsqueda y categorías.
+- Los límites geográficos impiden representar coordenadas fuera de España.
+
+PRIORIDAD 3 — FICHAS
+- Ficha básica con categoría, municipio, provincia, comunidad, cronología y acto de protección si constan.
+- El año exacto de construcción solo se puede mostrar si existe dato fiable: esta fuente puede ofrecer cronología por siglo, no siempre año. La app no inventa fechas.
+- Enlace a la fuente original cuando viene incluido en el registro.
+- Historias y curiosidades Plus aún necesitan contenidos editoriales verificados.
+
+PRIORIDAD 4 — ASISTENTE IA
+- Interfaz de burbuja, campo de texto y reconocimiento de voz del navegador cuando está soportado.
+- NO hay todavía un modelo IA conectado: requiere backend propio y clave API protegida. Nunca incrustar claves secretas en JavaScript público.
+- El botón de envío informa honestamente de que falta configurar el backend; no simula respuestas de IA.
+
+PRIORIDAD 5 — REGISTRO Y PLANES
+- Se muestran Gratis, Plus y Premium como propuesta.
+- NO hay cuentas ni cobros activos. Para activarlos se necesita autenticación backend, base de datos, gestión de suscripciones y proveedor de pagos compatible, con seguridad y cumplimiento legal. No solicitar ni almacenar datos bancarios en esta versión.
+
+PRIORIDAD 6 — RUTAS
+- Planificador de rutas Premium todavía pendiente. No se muestran rutas inventadas. Requiere servicio de rutas, datos de accesibilidad/horarios y backend para personalización.
+
+FUENTES
+- MonumentosES API y campos: https://monumentoses.xyzbim.eu/api/
+- Metodología y cobertura: https://monumentoses.xyzbim.eu/metodologia/
+- Mapa: OpenStreetMap (© colaboradores).
+- Leaflet: https://leafletjs.com/
+- PWA / instalación: documentación de navegadores; en iOS el alta es manual desde Safari.
+
+IMPORTANTE
+Este ZIP es una base funcional publicable para continuar el desarrollo, no una aplicación comercial terminada. Catálogo, mapa, búsqueda, fichas básicas y distribución PWA están implementados. IA real, historias editoriales Plus, registro, pagos y rutas Premium quedan explícitamente pendientes de backend/servicios.

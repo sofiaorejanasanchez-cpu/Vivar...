@@ -1,7 +1,7 @@
 {
   "name": "Vivar",
   "short_name": "Vivar",
-  "description": "Descubre el patrimonio de España",
+  "description": "Patrimonio cultural de España",
   "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
