@@ -1,8 +1,8 @@
 {
   "name": "Vivar",
   "short_name": "Vivar",
-  "description": "Patrimonio de España: BIC y otros lugares históricos",
-  "start_url": "./",
+  "description": "Descubre el patrimonio de España",
+  "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",

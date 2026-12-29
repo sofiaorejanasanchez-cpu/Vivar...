@@ -1,120 +1,52 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#073b24"><link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.webp" type="image/webp"><link rel="apple-touch-icon" href="icon-192.webp">
-<title>Vivar · Patrimonio de España</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<meta name="theme-color" content="#073b24"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vivar"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.webp" type="image/webp"><link rel="apple-touch-icon" href="./icon-512.webp">
+<title>Instalar Vivar · Patrimonio de España</title>
 <style>
-:root{--green:#073b24;--red:#c92d32;--paper:#f7f6f0}*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px system-ui,Arial;color:#1b281f}
-header{min-height:72px;background:var(--green);color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800}.brand img{height:54px;width:54px;object-fit:contain}
-button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.red{background:var(--red);color:white}.light{background:white;color:var(--green)}
-main{max-width:1450px;margin:auto;padding:16px}h1{font-size:clamp(20px,3vw,28px);color:var(--green);margin:0}.sub{color:#667269;margin:5px 0 12px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.search{display:flex;gap:8px;margin:12px 0}.search input{flex:1;min-width:0;padding:12px;border:1px solid #d5ded6;border-radius:10px;font:inherit}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.chip{background:white;border:1px solid #ccd8ce;color:var(--green);border-radius:24px}.chip.active{background:var(--green);color:white}
-#map{height:65vh;min-height:390px;border-radius:14px;border:1px solid #d5ded6}.status{font-size:13px;color:#526258;padding:9px 2px;line-height:1.5}
-.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}.item{background:white;border:1px solid #dce4dc;border-radius:11px;padding:11px;cursor:pointer}.item b{color:var(--green)}.item small{display:block;color:#69756d;margin-top:4px;line-height:1.4}
-.tag{display:inline-block;font-size:11px;background:#edf3ed;color:#315b40;border-radius:20px;padding:3px 7px;margin-top:7px}.tag.bic{background:#fbe9e9;color:#9e252a}
-.note{font-size:12px;color:#68746c;line-height:1.5;background:#f1f4f1;padding:11px;border-radius:9px;margin-top:15px}.note a{color:var(--green)}
-.overlay{display:none;position:fixed;inset:0;background:#00180dbb;z-index:3000;align-items:center;justify-content:center;padding:14px}.overlay.open{display:flex}.modal{background:white;border-radius:17px;padding:20px;width:min(720px,100%);max-height:92vh;overflow:auto}
-.mh{display:flex;justify-content:space-between;align-items:center}.mh h2{color:var(--green);margin:0}.x{border-radius:50%;background:#eef2ee;font-size:20px;padding:5px 11px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.plan{border:2px solid #dce4dc;background:white;text-align:left;color:#1b281f}.plan.selected{border-color:var(--green);background:#f1f6f1}.plan h3{margin:0;color:var(--green)}.price{font-size:24px;font-weight:800;margin:8px 0}.plan p,.note{font-size:12px;line-height:1.45}
-.form input{width:100%;padding:11px;border:1px solid #d5ded6;border-radius:9px;margin:6px 0 10px;font:inherit}
-@media(max-width:620px){.plans{grid-template-columns:1fr}#map{height:58vh}header{padding:7px 10px}.brand{font-size:20px}.brand img{height:45px;width:45px}}
+:root{--g:#073b24;--r:#c92d32;--paper:#f7f6f0}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#1b281f;font:16px system-ui,Arial}
+header{background:var(--g);color:#fff;padding:14px 20px;font-size:23px;font-weight:800;display:flex;align-items:center;gap:12px}
+header img{width:48px;height:48px;object-fit:contain}main{max-width:620px;margin:34px auto;padding:18px;text-align:center}
+.logo{width:170px;height:170px;object-fit:contain;margin:8px auto 16px}h1{color:var(--g);font-size:32px;margin:5px 0}
+p{line-height:1.55;color:#5d6b61}.tagline{font-size:18px;margin:8px 0 24px}
+button,.open{display:block;width:100%;border:0;border-radius:12px;padding:15px 18px;font-size:17px;font-weight:800;text-decoration:none;cursor:pointer;margin:10px 0}
+.primary{background:var(--r);color:#fff}.secondary{background:#e8eee8;color:var(--g)}
+.panel{background:#fff;border:1px solid #dce4dc;border-radius:16px;padding:18px;margin-top:18px;text-align:left}
+.panel h2{color:var(--g);font-size:19px;margin:0 0 8px}.panel ol{padding-left:22px;line-height:1.7;margin-bottom:0}
+.small{font-size:13px;color:#718076}.hidden{display:none!important}
 </style></head><body>
-<header><div class="brand"><img src="vivar-logo.webp" alt="Logo Vivar"><span>Vivar</span></div><div><button class="light" id="login">Iniciar sesión</button> <button class="red" id="register">Registrarse</button></div></header>
-<main><div class="top"><div><h1>Explora y descubre el patrimonio de España</h1><p class="sub">Monumentos, lugares históricos y patrimonio cultural, estén o no declarados BIC.</p></div><button class="red" id="locate">Mi ubicación</button></div>
-<div class="search"><input id="q" placeholder="Buscar monumentos, municipios o provincias…"><button class="red" id="search">Buscar</button></div>
-<div class="filters">
-<button class="chip active" data-kind="Todos">Todo el patrimonio</button><button class="chip" data-kind="Edificios">Edificios</button>
-<button class="chip" data-kind="Monumentos">Monumentos</button><button class="chip" data-kind="Yacimientos">Yacimientos</button>
-<button class="chip" data-kind="Conjuntos históricos">Conjuntos históricos</button><button class="chip" data-kind="Castillos">Castillos</button>
-<button class="chip" data-kind="Religioso">Patrimonio religioso</button><button class="chip" data-kind="Museos">Museos</button><button class="chip" data-kind="Otros">Otros</button>
-</div><div id="map"></div><div class="status" id="status">Preparando el mapa y descargando catálogos…</div>
-<h2 style="color:var(--green)">Resultados</h2><div class="results" id="results"></div>
-<p class="note"><b>Sobre los datos:</b> Vivar combina el catálogo BIC de MonumentosES con elementos patrimoniales cartografiados en OpenStreetMap. Los BIC se identifican por separado; los demás son lugares etiquetados por la comunidad y no implican protección legal. La cobertura, precisión, nombres y coordenadas pueden variar y puede haber duplicados u omisiones. Los elementos sin coordenadas no aparecen en el mapa. Comprueba siempre la ficha y el registro oficial antes de usar la información como dato administrativo.<br>
-Fuentes: <a href="https://monumentoses.xyzbim.eu/explorer/" target="_blank" rel="noopener">MonumentosES</a> · <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://wiki.openstreetmap.org/wiki/Key:historic" target="_blank" rel="noopener">etiquetado historic de OSM</a>. Datos OSM © colaboradores de OpenStreetMap, licencia ODbL.</p>
+<header><img src="./vivar-logo.webp" alt=""><span>Vivar</span></header>
+<main>
+<img class="logo" src="./icon-512.webp" alt="Icono de Vivar">
+<h1>Descubre Vivar</h1>
+<p class="tagline">Explora los monumentos, la historia y el patrimonio de España.</p>
+<button id="install" class="primary">Instalar Vivar</button>
+<a class="open secondary" href="./app/">Abrir Vivar</a>
+<section id="ios" class="panel hidden">
+<h2>Instalar en iPhone o iPad</h2>
+<ol><li>Abre esta página en <b>Safari</b> (no desde el navegador interno de WhatsApp o Instagram).</li>
+<li>Pulsa el botón <b>Compartir</b> de Safari (el cuadrado con la flecha hacia arriba).</li>
+<li>Desplázate y selecciona <b>Añadir a pantalla de inicio</b>.</li>
+<li>Comprueba que el nombre sea <b>Vivar</b> y pulsa <b>Añadir</b>.</li></ol>
+<p class="small">En iPhone/iPad, Apple no permite que una web muestre el mismo diálogo de instalación automática que Android. Estos pasos son el método oficial para añadir una aplicación web a la pantalla de inicio.</p>
+</section>
+<section id="android" class="panel hidden">
+<h2>Instalar en Android</h2>
+<p>Si no aparece automáticamente el aviso de instalación, abre el menú ⋮ de Chrome y elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</p>
+</section>
+<p class="small">Vivar es una aplicación web instalable. No necesitas descargarla desde Google Play ni desde App Store.</p>
 </main>
-<div class="overlay" id="modal"><section class="modal"><div class="mh"><h2>Planes de Vivar</h2><button class="x" id="close">×</button></div><p>Elige el plan que quieres conocer:</p>
-<div class="plans"><button class="plan selected" data-plan="Gratis"><h3>Gratis</h3><div class="price">0 € / mes</div><p>Mapa, búsqueda e información básica.</p></button><button class="plan" data-plan="Plus"><h3>Vivar Plus</h3><div class="price">3 € / mes</div><p>Historias, contexto y curiosidades.</p></button><button class="plan" data-plan="Premium"><h3>Vivar Premium</h3><div class="price">5 € / mes</div><p>Planificación de viajes y rutas con IA.</p></button></div>
-<form id="demo"><label>Correo electrónico (prototipo)</label><input type="email" placeholder="tu@email.com" required><button class="red" id="continue">Continuar con Gratis</button></form><p class="note">Prototipo: no crea cuentas ni procesa pagos. No introduzcas datos bancarios.</p></section></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-const map=L.map('map').setView([40.2,-3.6],5.7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-const $=id=>document.getElementById(id);let records=[],cluster=L.markerClusterGroup({chunkedLoading:true}),kind='Todos',selected='Gratis';
-map.addLayer(cluster);
-const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function category(r){
- const s=((r.t1||'')+' '+(r.t2||'')+' '+(r.n||'')+' '+(r.historic||'')+' '+(r.amenity||'')+' '+(r.building||'')+' '+(r.tourism||'')).toLowerCase();
- if(/archaeological|yacimient|necr[oó]polis|oppidum|castro|poblado|dolmen|menhir/.test(s))return'Yacimientos';
- if(/conjunto hist[oó]rico|conjunto urbano|historic=complex/.test(s))return'Conjuntos históricos';
- if(/castle|castillo|fortress|fortaleza|fortification/.test(s))return'Castillos';
- if(/church|cathedral|chapel|monastery|convent|basilica|ermita|iglesia|catedral|monasterio|religious/.test(s))return'Religioso';
- if(/museum|museo/.test(s)||r.tourism==='museum')return'Museos';
- if(/monument|memorial|statue|sculpture|obelisk|monumento|estatua|escultura|cruz/.test(s))return'Monumentos';
- if(/building|palace|palacio|tower|torre|aqueduct|acueducto|bridge|puente|historic/.test(s))return'Edificios';
- return'Otros';
-}
-function normalizeBic(r){return {n:r.n||'Bien patrimonial',m:r.m||'',d:r.d||'',r:r.r||'',t1:r.t1||'',t2:r.t2||'',la:+r.la,lo:+r.lo,source:'BIC',prc:'bic',url:r.url||r.u||''};}
-function render(){
- const q=$('q').value.trim().toLocaleLowerCase('es');
- const arr=records.filter(r=>(kind==='Todos'||category(r)===kind)&&[r.n,r.m,r.d,r.r,r.t1,r.t2,r.historic,r.tourism].join(' ').toLocaleLowerCase('es').includes(q));
- cluster.clearLayers();
- for(const r of arr){if(!Number.isFinite(+r.la)||!Number.isFinite(+r.lo))continue;
-  const marker=L.marker([+r.la,+r.lo]);const source=r.source==='BIC'?'BIC · registro agregado':'OpenStreetMap · cartografía colaborativa';
-  marker.bindPopup('<b>'+safe(r.n)+'</b><br>'+safe([r.m,r.d,r.r].filter(Boolean).join(', '))+'<br>'+safe(category(r))+'<br><small>'+source+'</small>');
-  cluster.addLayer(marker);
- }
- $('status').textContent=arr.length.toLocaleString('es-ES')+' resultados · '+arr.filter(r=>Number.isFinite(+r.la)&&Number.isFinite(+r.lo)).length.toLocaleString('es-ES')+' con coordenadas visibles en el mapa. BIC: '+arr.filter(r=>r.source==='BIC').length.toLocaleString('es-ES')+' · Otros: '+arr.filter(r=>r.source!=='BIC').length.toLocaleString('es-ES')+'.';
- $('results').innerHTML=arr.slice(0,100).map((r,i)=>'<article class="item" data-index="'+i+'"><b>'+safe(r.n)+'</b><small>'+safe([r.m,r.d,r.t1,r.historic].filter(Boolean).join(' · '))+'</small><span class="tag '+(r.source==='BIC'?'bic':'')+'">'+(r.source==='BIC'?'BIC':'No necesariamente BIC')+'</span></article>').join('');
- document.querySelectorAll('.item').forEach(el=>el.onclick=()=>{const r=arr[+el.dataset.index];if(Number.isFinite(+r.la)&&Number.isFinite(+r.lo))map.setView([+r.la,+r.lo],16);});
-}
-function dedupe(list){const seen=new Set();return list.filter(r=>{const key=(String(r.n||'').trim().toLowerCase()+'|'+(+r.la).toFixed(4)+'|'+(+r.lo).toFixed(4));if(seen.has(key))return false;seen.add(key);return true;});}
-async function loadBic(){
- const res=await fetch('https://monumentoses.xyzbim.eu/explorer/bic_data.json');if(!res.ok)throw Error('HTTP '+res.status);
- const data=await res.json();const all=Array.isArray(data)?data:(data.records||data.data||data.items||[]);
- return all.filter(r=>String(r.prc||'').toLowerCase()==='bic').map(normalizeBic);
-}
-async function loadOsm(){
- // España peninsular, Baleares y Canarias. Se descargan solo objetos con etiquetas patrimoniales.
- const boxes=['35.7,-9.6,43.9,3.4','38.6,1.0,40.2,4.6','27.5,-18.5,29.5,-13.3'];
- const queryFor=b=>`[out:json][timeout:180];(nwr[historic](${b});nwr[heritage](${b});nwr[tourism~"^(museum|attraction)$"](${b}););out center tags;`;
- const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
- const out=[];
- for(let i=0;i<boxes.length;i++){
-  let data=null,last=null;
-  for(const endpoint of endpoints){
-   try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(queryFor(boxes[i]))});
-    if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();break;
-   }catch(e){last=e;}
-  }
-  if(!data)throw Error('No se pudo consultar OpenStreetMap: '+(last?.message||'servicio no disponible'));
-  for(const el of data.elements||[]){
-   const t=el.tags||{},lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;
-   if(!Number.isFinite(+lat)||!Number.isFinite(+lon))continue;
-   const name=t.name||t['name:es']||t.official_name||t.alt_name;
-   if(!name)continue;
-   out.push({n:name,m:t['addr:city']||t['addr:town']||t['addr:village']||'',d:t['addr:province']||'',r:t['addr:state']||'',t1:t.historic||t.tourism||t.amenity||'',t2:t.building||t.heritage||'',historic:t.historic||'',tourism:t.tourism||'',amenity:t.amenity||'',building:t.building||'',la:+lat,lo:+lon,source:'OSM',url:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
-  }
- }
- return out;
-}
-async function load(){
- $('status').textContent='Descargando BIC y patrimonio adicional de OpenStreetMap. La primera carga puede tardar…';
- const outcomes=await Promise.allSettled([loadBic(),loadOsm()]);
- let bic=[],osm=[],errors=[];
- if(outcomes[0].status==='fulfilled')bic=outcomes[0].value;else errors.push('BIC: '+outcomes[0].reason.message);
- if(outcomes[1].status==='fulfilled')osm=outcomes[1].value;else errors.push('OpenStreetMap: '+outcomes[1].reason.message);
- records=dedupe([...bic,...osm]);render();
- $('status').textContent=records.length.toLocaleString('es-ES')+' elementos cargados. '+bic.length.toLocaleString('es-ES')+' registros BIC y '+osm.length.toLocaleString('es-ES')+' elementos de OpenStreetMap antes de eliminar duplicados.'+(errors.length?' No se pudo cargar una fuente: '+errors.join(' · '):'');
- if(!records.length)$('results').innerHTML='<article class="item"><b>No se han podido cargar los catálogos</b><small>Comprueba la conexión e inténtalo de nuevo más tarde.</small></article>';
-}
-$('search').onclick=render;$('q').addEventListener('keydown',e=>{if(e.key==='Enter')render()});
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');kind=b.dataset.kind;render()});
-$('locate').onclick=()=>navigator.geolocation?.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];map.setView(ll,13);L.marker(ll).addTo(map).bindPopup('Tu ubicación').openPopup()},()=>{$('status').textContent='No se pudo obtener la ubicación. Revisa los permisos del navegador.'});
-function openModal(){$('modal').classList.add('open')}$('register').onclick=openModal;$('login').onclick=openModal;$('close').onclick=()=>$('modal').classList.remove('open');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('open')};
-document.querySelectorAll('.plan').forEach(b=>b.onclick=()=>{document.querySelectorAll('.plan').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected=b.dataset.plan;$('continue').textContent='Continuar con '+selected});
-$('demo').onsubmit=e=>{e.preventDefault();$('continue').textContent='Plan '+selected+' seleccionado (prototipo)'};load();
+let deferredPrompt=null;
+const installBtn=document.getElementById('install');
+const ua=navigator.userAgent||'';
+const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/i.test(ua);
+if(isIOS){document.getElementById('ios').classList.remove('hidden');installBtn.textContent='Cómo instalar en iPhone/iPad';installBtn.onclick=()=>document.getElementById('ios').scrollIntoView({behavior:'smooth'});}
+else if(isAndroid){document.getElementById('android').classList.remove('hidden');}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.textContent='Instalar Vivar';installBtn.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;};});
+window.addEventListener('appinstalled',()=>{installBtn.textContent='Vivar instalada';installBtn.disabled=true;});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+if(!isIOS&&!isAndroid){installBtn.onclick=()=>alert('Abre esta página en Safari (iPhone/iPad) o Chrome (Android) para instalar Vivar.');}
 </script></body></html>

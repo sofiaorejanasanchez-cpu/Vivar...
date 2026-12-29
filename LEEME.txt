@@ -1,28 +1,32 @@
-VIVAR — ZIP DE SUSTITUCIÓN
+VIVAR — PAQUETE MULTIPLATAFORMA (ANDROID + APPLE)
 
-CAMBIOS
-- Logo de Vivar actualizado con el archivo vivar-logo.webp que has enviado.
-- Iconos de la aplicación actualizados con icon-192.webp e icon-512.webp.
-- Mapa Leaflet, búsqueda, geolocalización, filtros por tipo de patrimonio y pantalla prototipo de planes.
-- Catálogo ampliado: combina los registros BIC de MonumentosES con elementos patrimoniales de OpenStreetMap, aunque no estén declarados BIC.
-- Filtros nuevos: castillos, patrimonio religioso, museos y otros.
+ESTRUCTURA
+- index.html: página de presentación e instalación. El QR/enlace debe apuntar a la raíz del proyecto /Vivar/.
+- app/index.html: aplicación principal con el mapa.
+- manifest.webmanifest: nombre Vivar, iconos y pantalla de inicio de la app.
+- sw.js: service worker necesario para que Chrome pueda ofrecer la instalación PWA.
+- icon-192.webp e icon-512.webp: iconos de Vivar; vivar-logo.webp: logo de cabecera.
 
-FUENTES Y DISTINCIÓN
-1. BIC: catálogo de MonumentosES (prc=bic).
-2. Otros elementos: OpenStreetMap, consultando etiquetas historic, heritage, tourism=museum y tourism=attraction en España peninsular, Baleares y Canarias.
-Los elementos de OpenStreetMap NO se presentan como BIC: pueden no tener protección legal. La información depende de la cartografía colaborativa y puede contener omisiones, duplicados, errores de nombre o coordenadas. No existe una cifra garantizada de “todos los monumentos de España”.
+INSTALACIÓN
+ANDROID (Chrome y navegadores compatibles):
+- La página intenta mostrar el diálogo de instalación mediante beforeinstallprompt cuando el navegador lo considera elegible.
+- Si no aparece, usar menú de Chrome > Instalar aplicación / Añadir a pantalla de inicio.
 
-La app descarga los datos al abrirse; no incorpora un catálogo estático dentro del ZIP. Para consultar OpenStreetMap se usa Overpass API, por lo que la primera carga puede tardar o fallar temporalmente si los servidores están saturados. Si una fuente no responde, se muestra el error en el estado de carga.
+IPHONE/IPAD:
+- Abrir el enlace en Safari.
+- Pulsar Compartir > Añadir a pantalla de inicio > Añadir.
+- Apple no permite que una web invoque el diálogo nativo de instalación como Android; por eso la página muestra instrucciones específicas para iOS.
+- El icono de inicio se especifica con apple-touch-icon y el nombre corto es Vivar.
 
-FUENTES:
-- MonumentosES: https://monumentoses.xyzbim.eu/explorer/ y https://monumentoses.xyzbim.eu/en/api/
-- OpenStreetMap: https://www.openstreetmap.org/
-- Etiquetas históricas de OSM: https://wiki.openstreetmap.org/wiki/Key:historic
-- Overpass API: https://wiki.openstreetmap.org/wiki/Overpass_API
+PUBLICACIÓN EN GITHUB PAGES
+1. Descomprime este ZIP.
+2. Sube TODO el contenido a la raíz del repositorio GitHub Pages, conservando la carpeta app.
+3. Confirma los cambios (Commit changes).
+4. El QR y enlace para compartir deben ser https://sofiaorejanasanchez-cpu.github.io/Vivar/
+5. Para actualizar una instalación anterior, elimina Vivar del móvil y vuelve a añadirla desde la página nueva.
 
-IMPORTANTE
-Sube el contenido de este ZIP a la raíz del repositorio GitHub Pages y confirma los cambios. La pantalla de planes sigue siendo un prototipo: no crea cuentas ni procesa pagos.
-
-
-ACTUALIZACIÓN DEL ICONO ANDROID
-Los iconos 192 y 512 ahora tienen fondo blanco opaco de borde a borde y declaran purpose='any maskable' en el manifest. Esto permite que Android aplique su máscara circular/adaptativa sin encoger el círculo blanco dentro del icono. Sustituye también manifest.webmanifest y ambos iconos en GitHub Pages; después elimina la instalación anterior y vuelve a instalar desde Chrome.
+NOTAS
+- La app principal queda en /Vivar/app/, pero el enlace compartido es /Vivar/.
+- El service worker almacena archivos de la interfaz; los catálogos externos siguen necesitando conexión.
+- En iOS, la instalación como app web se hace manualmente desde Safari. No se publica en App Store.
+- Los planes siguen siendo un prototipo y no procesan pagos ni crean cuentas.
