@@ -1,0 +1,18 @@
+VIVAR — PAQUETE NUEVO
+
+Sube estos archivos a la raíz del repositorio GitHub Pages Vivar y sustituye los anteriores:
+- index.html
+- manifest.webmanifest
+- VIVAR-LOGO.png
+- VIVAR-ICON-192.png
+- VIVAR-ICON-512.png
+
+La pantalla Registrarse abre una selección visible de planes: Gratis 0 €/mes, Plus 3 €/mes y Premium 5 €/mes. La selección es una demostración; no crea cuentas ni cobra. El botón Iniciar sesión también es una vista previa. No introduzcas contraseñas ni datos bancarios.
+
+El mapa carga el JSON público de MonumentosES (bic_data.json) en el navegador e intenta filtrar solo los registros marcados como BIC y con coordenadas. Requiere conexión a internet y que el servidor permita CORS. Si el proveedor cambia el formato o bloquea CORS, el catálogo no se cargará.
+
+IMPORTANTE SOBRE COBERTURA: MonumentosES publica 55.154 registros (25.132 BIC y 30.022 bienes inventariados de Andalucía). No todos son BIC. La metodología reconoce lagunas de cobertura y licencias distintas por territorio. No debe anunciarse como un registro nacional oficial, completo ni actualizado diariamente. Fuente y metodología: https://monumentoses.xyzbim.eu/api/ y https://monumentoses.xyzbim.eu/metodologia/
+
+La geolocalización solicita permiso del navegador. La burbuja del asistente es visual; la IA todavía no está conectada.
+
+Para publicar: GitHub > Vivar > Add file > Upload files > selecciona los cinco archivos > Commit changes. Espera a que termine GitHub Pages. Para actualizar el icono instalado en el móvil puede ser necesario quitar el acceso instalado y volver a añadirlo desde el navegador.
