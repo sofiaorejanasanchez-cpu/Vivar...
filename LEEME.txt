@@ -1,11 +1,24 @@
-VIVAR — ZIP de sustitución
+VIVAR — ZIP DE SUSTITUCIÓN
 
-Incluye el logo extraído del PDF proporcionado: círculo blanco con mapa verde y chincheta roja. El fondo verde exterior del PDF se ha eliminado.
+CAMBIOS
+- Logo de Vivar actualizado con el archivo vivar-logo.webp que has enviado.
+- Iconos de la aplicación actualizados con icon-192.webp e icon-512.webp.
+- Mapa Leaflet, búsqueda, geolocalización, filtros por tipo de patrimonio y pantalla prototipo de planes.
+- Catálogo ampliado: combina los registros BIC de MonumentosES con elementos patrimoniales de OpenStreetMap, aunque no estén declarados BIC.
+- Filtros nuevos: castillos, patrimonio religioso, museos y otros.
 
-Incluye: mapa Leaflet, filtros Edificios / Monumentos / Yacimientos / Conjuntos históricos, búsqueda, geolocalización y pantalla prototipo de planes Gratis (0 €), Plus (3 €) y Premium (5 €).
+FUENTES Y DISTINCIÓN
+1. BIC: catálogo de MonumentosES (prc=bic).
+2. Otros elementos: OpenStreetMap, consultando etiquetas historic, heritage, tourism=museum y tourism=attraction en España peninsular, Baleares y Canarias.
+Los elementos de OpenStreetMap NO se presentan como BIC: pueden no tener protección legal. La información depende de la cartografía colaborativa y puede contener omisiones, duplicados, errores de nombre o coordenadas. No existe una cifra garantizada de “todos los monumentos de España”.
 
-CATÁLOGO: al abrir la app intenta descargar el JSON público https://monumentoses.xyzbim.eu/explorer/bic_data.json y filtra únicamente prc=bic. No se incluye el dataset dentro del ZIP: la descarga es remota (26 MB aprox. según la documentación del proveedor). El proveedor declara 25.132 registros BIC, 98% georreferenciados, y reconoce lagunas territoriales; por tanto NO es correcto afirmar que contiene todos los BIC de España ni que no hay omisiones. Los bienes sin coordenadas no se pueden dibujar como chinchetas. Si la petición remota falla por CORS, red o indisponibilidad, la app informa del error en vez de inventar resultados.
+La app descarga los datos al abrirse; no incorpora un catálogo estático dentro del ZIP. Para consultar OpenStreetMap se usa Overpass API, por lo que la primera carga puede tardar o fallar temporalmente si los servidores están saturados. Si una fuente no responde, se muestra el error en el estado de carga.
 
-IMPORTANTE: sube los archivos de este ZIP a la raíz del repositorio GitHub Pages y confirma los cambios. La pantalla de planes es solo un prototipo: no crea cuentas ni cobra.
+FUENTES:
+- MonumentosES: https://monumentoses.xyzbim.eu/explorer/ y https://monumentoses.xyzbim.eu/en/api/
+- OpenStreetMap: https://www.openstreetmap.org/
+- Etiquetas históricas de OSM: https://wiki.openstreetmap.org/wiki/Key:historic
+- Overpass API: https://wiki.openstreetmap.org/wiki/Overpass_API
 
-Fuente y metodología: https://monumentoses.xyzbim.eu/en/api/ y https://monumentoses.xyzbim.eu/metodologia/
+IMPORTANTE
+Sube el contenido de este ZIP a la raíz del repositorio GitHub Pages y confirma los cambios. La pantalla de planes sigue siendo un prototipo: no crea cuentas ni procesa pagos.
