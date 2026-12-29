@@ -1,0 +1,17 @@
+VIVAR — ARCHIVOS CACA
+
+Sube estos archivos a la carpeta principal del repositorio GitHub y sustituye los anteriores cuando se te pregunte:
+- index.html
+- manifest.webmanifest
+- CACA-LOGO-VIVAR.png
+- CACA-ICONO-192.png
+- CACA-ICONO-512.png
+
+NO cambies el nombre index.html. Conserva los demás archivos del proyecto (app.js, styles.css, etc.).
+
+IMPORTANTE SOBRE LAS FUNCIONES:
+Este paquete corrige el logo del encabezado y los iconos/nombre de instalación. No activa el registro real ni pagos: GitHub Pages solo sirve archivos estáticos y no puede guardar cuentas de forma segura sin un servicio de autenticación/backend configurado. No introduzcas datos de tarjetas.
+
+El mapa que trae el proyecto sigue mostrando 9 lugares de demostración. No se debe presentar como lista completa de BIC. Para completar España hay que integrar y normalizar las fuentes oficiales de las comunidades autónomas; no existe una API REST nacional sencilla que entregue todo el inventario geolocalizado.
+
+Después de subir, pulsa Commit changes y espera a GitHub Pages. Para actualizar la app instalada: desinstala/elimina el acceso instalado antiguo, abre la web publicada en Chrome, recarga y vuelve a instalarla. Los iconos de PWA pueden quedar guardados en caché.

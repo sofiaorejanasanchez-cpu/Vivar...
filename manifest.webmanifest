@@ -6,17 +6,17 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f7f2",
+  "background_color": "#023514",
   "theme_color": "#023514",
   "icons": [
     {
-      "src": "./PEDDO-ICONO-VIVAR-192.png",
+      "src": "./CACA-ICONO-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./PEDDO-ICONO-VIVAR-512.png",
+      "src": "./CACA-ICONO-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
