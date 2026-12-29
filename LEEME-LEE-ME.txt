@@ -1,0 +1,12 @@
+VIVAR — ARCHIVOS PARA ACTUALIZAR GITHUB
+
+SOLO TIENES QUE SUBIR ESTOS DOS ARCHIVOS:
+1. index.html
+2. logo-vivar-nuevo.svg
+
+IMPORTANTE:
+- index.html DEBE conservar exactamente ese nombre para que GitHub Pages abra la aplicación.
+- Si GitHub pregunta si quieres reemplazar index.html, acepta.
+- No subas el ZIP dentro del repositorio. Descomprímelo primero.
+- No borres app.js, styles.css ni los demás archivos que ya tenías.
+- Sube los dos archivos juntos a la carpeta principal del repositorio y confirma el cambio con Commit changes.
