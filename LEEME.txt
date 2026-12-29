@@ -22,3 +22,7 @@ FUENTES:
 
 IMPORTANTE
 Sube el contenido de este ZIP a la raíz del repositorio GitHub Pages y confirma los cambios. La pantalla de planes sigue siendo un prototipo: no crea cuentas ni procesa pagos.
+
+
+ACTUALIZACIÓN DEL ICONO ANDROID
+Los iconos 192 y 512 ahora tienen fondo blanco opaco de borde a borde y declaran purpose='any maskable' en el manifest. Esto permite que Android aplique su máscara circular/adaptativa sin encoger el círculo blanco dentro del icono. Sustituye también manifest.webmanifest y ambos iconos en GitHub Pages; después elimina la instalación anterior y vuelve a instalar desde Chrome.
